@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis notas | Taller UX/UI</title>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <main class="contenedor" id="contenido">
+    <header class="cabecera">
+      <img src="img/notas.svg" alt="Ilustración de una libreta abierta con notas y un lápiz" width="1200" height="420">
+      <h1>Mis notas</h1>
+      <p class="ayuda">Escribe una idea y guárdala. Puedes deshacer una eliminación.</p>
+    </header>
+
+    <section class="tarjeta" aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario">1. Escribe una nota</h2>
+      <form id="formulario" novalidate>
+        <label for="nota">Contenido de la nota</label>
+        <textarea id="nota" name="nota" rows="4" maxlength="280" required
+                  aria-describedby="ayuda-nota contador"></textarea>
+        <div class="fila-ayuda">
+          <p id="ayuda-nota" class="ayuda">Máximo 280 caracteres. No se permiten notas vacías.</p>
+          <p id="contador" class="contador" aria-live="polite" aria-atomic="true">0/280</p>
+        </div>
+        <p id="mensaje-formulario" class="mensaje" role="status" aria-live="polite"></p>
+        <div class="acciones">
+          <button type="submit" id="agregar" class="boton-principal" disabled>Agregar nota</button>
+          <details class="mas-acciones">
+            <summary>Más acciones</summary>
+            <button type="button" id="borrar-todo" class="boton-peligro">Borrar todas las notas</button>
+          </details>
+        </div>
+      </form>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="titulo-lista">
+      <div class="cabecera-lista">
+        <h2 id="titulo-lista">2. Tus notas</h2>
+        <p id="resumen" class="resumen">0 notas guardadas</p>
+      </div>
+      <div class="barra-mensaje">
+        <p id="mensaje-lista" class="mensaje" role="status" aria-live="polite"></p>
+        <button type="button" id="deshacer" class="boton-secundario" hidden>Deshacer</button>
+      </div>
+      <div id="lista-notas" class="lista-notas"></div>
+      <p id="vacio" class="vacio">Todavía no hay notas. Escribe la primera arriba.</p>
+      <button type="button" id="ver-todas" class="boton-secundario" hidden>Ver todas las notas</button>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
