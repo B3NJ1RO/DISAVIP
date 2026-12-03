@@ -1,9 +1,11 @@
 # Carpetas de dependencias
 node_modules/
+venv/
 
 # Archivos del sistema y del editor
 Thumbs.db
 .vscode/
+.~lock.*
 
 # Archivos con contraseñas o claves
 .env
